@@ -1,4 +1,6 @@
 import 'package:campus_lost_and_found/main.dart';
+// Keep this import compatible with older Flutter SDKs.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 

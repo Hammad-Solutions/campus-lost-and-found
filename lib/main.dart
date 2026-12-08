@@ -1,3 +1,5 @@
+// Keep this import compatible with older Flutter SDKs.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
 void main() => runApp(const CampusApp());
@@ -56,15 +58,15 @@ class CampusApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => MaterialApp(
-    title: 'Campus Lost & Found',
-    debugShowCheckedModeBanner: false,
-    theme: ThemeData(
-      useMaterial3: true,
-      colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF0A745B)),
-      scaffoldBackgroundColor: const Color(0xFFF4F7F5),
-    ),
-    home: const CampusBoard(),
-  );
+        title: 'Campus Lost & Found',
+        debugShowCheckedModeBanner: false,
+        theme: ThemeData(
+          useMaterial3: true,
+          colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF0A745B)),
+          scaffoldBackgroundColor: const Color(0xFFF4F7F5),
+        ),
+        home: const CampusBoard(),
+      );
 }
 
 class CampusBoard extends StatefulWidget {
@@ -236,27 +238,27 @@ class ItemPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Report details')),
-    body: ListView(
-      padding: const EdgeInsets.all(24),
-      children: [
-        Text(
-          item.status.label.toUpperCase(),
-          style: Theme.of(context).textTheme.labelLarge,
+        appBar: AppBar(title: const Text('Report details')),
+        body: ListView(
+          padding: const EdgeInsets.all(24),
+          children: [
+            Text(
+              item.status.label.toUpperCase(),
+              style: Theme.of(context).textTheme.labelLarge,
+            ),
+            const SizedBox(height: 8),
+            Text(item.name, style: Theme.of(context).textTheme.headlineMedium),
+            const SizedBox(height: 16),
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.place_outlined),
+              title: Text(item.place),
+            ),
+            const SizedBox(height: 8),
+            Text(item.notes),
+          ],
         ),
-        const SizedBox(height: 8),
-        Text(item.name, style: Theme.of(context).textTheme.headlineMedium),
-        const SizedBox(height: 16),
-        ListTile(
-          contentPadding: EdgeInsets.zero,
-          leading: const Icon(Icons.place_outlined),
-          title: Text(item.place),
-        ),
-        const SizedBox(height: 8),
-        Text(item.notes),
-      ],
-    ),
-  );
+      );
 }
 
 class ReportPage extends StatefulWidget {
@@ -298,46 +300,48 @@ class _ReportPageState extends State<ReportPage> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('New report')),
-    body: SafeArea(
-      child: Form(
-        key: _form,
-        child: ListView(
-          padding: const EdgeInsets.all(24),
-          children: [
-            SegmentedButton<ItemStatus>(
-              segments: [
-                for (final status in ItemStatus.values)
-                  ButtonSegment(value: status, label: Text(status.label)),
+        appBar: AppBar(title: const Text('New report')),
+        body: SafeArea(
+          child: Form(
+            key: _form,
+            child: ListView(
+              padding: const EdgeInsets.all(24),
+              children: [
+                SegmentedButton<ItemStatus>(
+                  segments: [
+                    for (final status in ItemStatus.values)
+                      ButtonSegment(value: status, label: Text(status.label)),
+                  ],
+                  selected: {_status},
+                  onSelectionChanged: (value) =>
+                      setState(() => _status = value.single),
+                ),
+                const SizedBox(height: 16),
+                TextFormField(
+                  controller: _name,
+                  decoration: const InputDecoration(labelText: 'Item name'),
+                  textInputAction: TextInputAction.next,
+                  validator: _required,
+                ),
+                TextFormField(
+                  controller: _place,
+                  decoration:
+                      const InputDecoration(labelText: 'Campus location'),
+                  textInputAction: TextInputAction.next,
+                  validator: _required,
+                ),
+                TextFormField(
+                  controller: _notes,
+                  decoration: const InputDecoration(labelText: 'Description'),
+                  maxLines: 3,
+                  validator: _required,
+                ),
+                const SizedBox(height: 24),
+                FilledButton(
+                    onPressed: _save, child: const Text('Save report')),
               ],
-              selected: {_status},
-              onSelectionChanged: (value) =>
-                  setState(() => _status = value.single),
             ),
-            const SizedBox(height: 16),
-            TextFormField(
-              controller: _name,
-              decoration: const InputDecoration(labelText: 'Item name'),
-              textInputAction: TextInputAction.next,
-              validator: _required,
-            ),
-            TextFormField(
-              controller: _place,
-              decoration: const InputDecoration(labelText: 'Campus location'),
-              textInputAction: TextInputAction.next,
-              validator: _required,
-            ),
-            TextFormField(
-              controller: _notes,
-              decoration: const InputDecoration(labelText: 'Description'),
-              maxLines: 3,
-              validator: _required,
-            ),
-            const SizedBox(height: 24),
-            FilledButton(onPressed: _save, child: const Text('Save report')),
-          ],
+          ),
         ),
-      ),
-    ),
-  );
+      );
 }
